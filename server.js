@@ -7,6 +7,7 @@ const { getImageForChar, getImagesForString } = require("./getImage");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const HOST = "0.0.0.0";
 
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -38,6 +39,6 @@ app.get("/images/:string", (req, res) => {
   res.json(imagesData);
 });
 
-app.listen(PORT, () => {
-  console.log(`[Server]: http://localhost:${PORT}/`);
+app.listen(PORT, HOST, () => {
+  console.log(`[Server]: http://${HOST}:${PORT}/`);
 });
