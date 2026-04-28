@@ -1,8 +1,22 @@
 const express = require("express");
+const dotenv = require("dotenv");
+dotenv.config({ quiet: true });
+
+const { rateLimit } = require("express-rate-limit");
 const { getImageForChar, getImagesForString } = require("./getImage");
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
+
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 100,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  ipv6Subnet: 56,
+})
+
+app.use(limiter);
 
 app.get("/image/:char", (req, res) => {
   const char = req.params.char;
